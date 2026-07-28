@@ -18,6 +18,7 @@ import { Route as CareersRouteImport } from './routes/careers'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as TeamSalomeAyanyRouteImport } from './routes/team/salome-ayany'
 import { Route as TeamMember5RouteImport } from './routes/team/member-5'
 import { Route as TeamMember4RouteImport } from './routes/team/member-4'
 import { Route as TeamMaryGloriaAwinjaRouteImport } from './routes/team/mary-gloria-awinja'
@@ -71,6 +72,11 @@ const AboutRoute = AboutRouteImport.update({
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeamSalomeAyanyRoute = TeamSalomeAyanyRouteImport.update({
+  id: '/team/salome-ayany',
+  path: '/team/salome-ayany',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TeamMember5Route = TeamMember5RouteImport.update({
@@ -138,6 +144,7 @@ export interface FileRoutesByFullPath {
   '/team/mary-gloria-awinja': typeof TeamMaryGloriaAwinjaRoute
   '/team/member-4': typeof TeamMember4Route
   '/team/member-5': typeof TeamMember5Route
+  '/team/salome-ayany': typeof TeamSalomeAyanyRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -158,6 +165,7 @@ export interface FileRoutesByTo {
   '/team/mary-gloria-awinja': typeof TeamMaryGloriaAwinjaRoute
   '/team/member-4': typeof TeamMember4Route
   '/team/member-5': typeof TeamMember5Route
+  '/team/salome-ayany': typeof TeamSalomeAyanyRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -179,6 +187,7 @@ export interface FileRoutesById {
   '/team/mary-gloria-awinja': typeof TeamMaryGloriaAwinjaRoute
   '/team/member-4': typeof TeamMember4Route
   '/team/member-5': typeof TeamMember5Route
+  '/team/salome-ayany': typeof TeamSalomeAyanyRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -201,6 +210,7 @@ export interface FileRouteTypes {
     | '/team/mary-gloria-awinja'
     | '/team/member-4'
     | '/team/member-5'
+    | '/team/salome-ayany'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -221,6 +231,7 @@ export interface FileRouteTypes {
     | '/team/mary-gloria-awinja'
     | '/team/member-4'
     | '/team/member-5'
+    | '/team/salome-ayany'
   id:
     | '__root__'
     | '/'
@@ -241,6 +252,7 @@ export interface FileRouteTypes {
     | '/team/mary-gloria-awinja'
     | '/team/member-4'
     | '/team/member-5'
+    | '/team/salome-ayany'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -260,6 +272,7 @@ export interface RootRouteChildren {
   TeamMaryGloriaAwinjaRoute: typeof TeamMaryGloriaAwinjaRoute
   TeamMember4Route: typeof TeamMember4Route
   TeamMember5Route: typeof TeamMember5Route
+  TeamSalomeAyanyRoute: typeof TeamSalomeAyanyRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -325,6 +338,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/team/salome-ayany': {
+      id: '/team/salome-ayany'
+      path: '/team/salome-ayany'
+      fullPath: '/team/salome-ayany'
+      preLoaderRoute: typeof TeamSalomeAyanyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/team/member-5': {
@@ -433,6 +453,7 @@ const rootRouteChildren: RootRouteChildren = {
   TeamMaryGloriaAwinjaRoute: TeamMaryGloriaAwinjaRoute,
   TeamMember4Route: TeamMember4Route,
   TeamMember5Route: TeamMember5Route,
+  TeamSalomeAyanyRoute: TeamSalomeAyanyRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

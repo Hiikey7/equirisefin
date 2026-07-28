@@ -26,7 +26,7 @@ function Profile() {
         <div className="container-x grid gap-10 lg:grid-cols-3">
           <div className="lg:col-span-1">
             <div className="overflow-hidden rounded-2xl">
-              <img src="https://www.equirisedevelopmentconsultingltd.com/assets/img/team/gloria.png" alt="Mary Gloria Awinja" className="w-full h-auto object-cover rounded-2xl" />
+              <img src="/team/gloria.png" alt="Mary Gloria Awinja" className="w-full h-auto object-cover rounded-2xl" />
             </div>
           </div>
           <div className="lg:col-span-2 text-lg leading-relaxed">

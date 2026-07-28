@@ -684,6 +684,12 @@ function TeamSection() {
       image: "/team/role2.png",
       href: "/team/member-5",
     },
+    {
+      name: "Salome Ayany, CPM, CHRP-K",
+      role: "Organizational Development & Operations Consultant",
+      image: "/team/salome.png",
+      href: "/team/salome-ayany",
+    },
   ];
 
   return (

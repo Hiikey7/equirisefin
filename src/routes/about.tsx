@@ -210,7 +210,7 @@ function About() {
           </div>
         </div>
 
-        <div className="container-x mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-5 items-start">
+        <div className="container-x mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 items-start">
           <div>
             <div className="overflow-hidden rounded-2xl">
               <Link to="/team/mary-gloria-awinja">
@@ -259,6 +259,16 @@ function About() {
             </div>
             <h3 className="mt-6 text-2xl font-semibold"><Link to="/team/member-5">Dr. Margaret Kagwe Njuguna</Link></h3>
             <p className="mt-2 text-sm text-muted-foreground">Mental Health & Psychosocial Wellbeing Consultant</p>
+          </div>
+
+          <div>
+            <div className="overflow-hidden rounded-2xl">
+              <Link to="/team/salome-ayany">
+                <img src="/team/salome.png" alt="Salome Ayany" className="w-full h-[360px] object-cover rounded-2xl shadow-sm" />
+              </Link>
+            </div>
+            <h3 className="mt-6 text-2xl font-semibold"><Link to="/team/salome-ayany">Salome Ayany, CPM, CHRP-K</Link></h3>
+            <p className="mt-2 text-sm text-muted-foreground">Organizational Development & Operations Consultant</p>
           </div>
         </div>
       </section>
