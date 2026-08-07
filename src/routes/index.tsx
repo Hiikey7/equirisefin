@@ -667,12 +667,6 @@ function TeamSection() {
       href: "/team/dr-mary-keah-otieno",
     },
     {
-      name: "Dr. Betty Ogange",
-      role: "Educational & Capacity Development Consultant",
-      image: "/team/betty.png",
-      href: "/team/dr-betty-ogange",
-    },
-    {
       name: "Dr. Samson Ndonye",
       role: "Governance, Organizational Development & Capacity Building Consultant",
       image: "/team/role1.png",

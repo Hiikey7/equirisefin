@@ -233,16 +233,6 @@ function About() {
 
           <div>
             <div className="overflow-hidden rounded-2xl">
-              <Link to="/team/dr-betty-ogange">
-                <img src="/team/betty.png" alt="Dr. Betty Ogange" className="w-full h-[360px] object-cover rounded-2xl shadow-sm" />
-              </Link>
-            </div>
-            <h3 className="mt-6 text-2xl font-semibold"><Link to="/team/dr-betty-ogange">Dr. Betty Ogange</Link></h3>
-            <p className="mt-2 text-sm text-muted-foreground">Educational & Capacity Development Consultant</p>
-          </div>
-
-          <div>
-            <div className="overflow-hidden rounded-2xl">
               <Link to="/team/member-4">
                 <img src="/team/role1.png" alt="Dr. Samson Ndonye" className="w-full h-[360px] object-cover rounded-2xl shadow-sm" />
               </Link>
