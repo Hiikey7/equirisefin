@@ -70,6 +70,9 @@ function EventsList() {
             {events.map((e, idx) => {
               const d = new Date(e.date);
               const statusLabel = new Date(e.date) > new Date() ? "Upcoming" : "Completed";
+              const registrationUrl = e.title === "Global Women Leadership Summit 2026"
+                ? "https://www.theglobalwomenleadershipsummit.com/get-ticket"
+                : e.registrationUrl ?? e.website;
               return (
                 <article key={e.title} className="rounded-2xl border border-border bg-card overflow-hidden hover:shadow-[var(--shadow-soft)] transition flex flex-col">
                   {e.image && (
@@ -91,9 +94,15 @@ function EventsList() {
                         <span className="inline-flex items-center gap-1.5"><MapPin className="h-3 w-3" /> {e.location}</span>
                       </div>
                       <div className="flex gap-2">
-                        <a href="#" className="flex-1 inline-flex justify-center items-center gap-1.5 rounded-full bg-gray-300 px-4 py-2 text-xs font-semibold text-gray-500 cursor-not-allowed opacity-60">
-                          Register
-                        </a>
+                        {registrationUrl ? (
+                          <a href={registrationUrl} target="_blank" rel="noopener noreferrer" className="flex-1 inline-flex justify-center items-center gap-1.5 rounded-full bg-green px-4 py-2 text-xs font-semibold text-white hover:bg-green-dark">
+                            Register
+                          </a>
+                        ) : (
+                          <span className="flex-1 inline-flex justify-center items-center gap-1.5 rounded-full bg-gray-300 px-4 py-2 text-xs font-semibold text-gray-500 cursor-not-allowed opacity-60">
+                            Register
+                          </span>
+                        )}
                         <Link to={`/events/${idx.toString()}`} className="flex-1 inline-flex justify-center items-center gap-1.5 rounded-full border border-primary bg-transparent px-4 py-2 text-xs font-semibold text-primary hover:bg-primary/5">
                           View Details
                         </Link>

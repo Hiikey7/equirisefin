@@ -185,6 +185,28 @@ function EventDetail() {
                 </div>
               </div>
             ) : null}
+
+            {event.website ? (
+              <a
+                href={event.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-green px-5 py-3 text-sm font-semibold text-white hover:bg-green-dark"
+              >
+                Visit event website <ArrowRight className="h-4 w-4" />
+              </a>
+            ) : null}
+
+            {event.registrationUrl ? (
+              <a
+                href={event.registrationUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-green px-5 py-3 text-sm font-semibold text-green hover:bg-green/5"
+              >
+                Register for this event <ArrowRight className="h-4 w-4" />
+              </a>
+            ) : null}
           </aside>
         </div>
       </section>

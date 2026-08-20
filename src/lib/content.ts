@@ -148,6 +148,26 @@ export const methodology = [
 
 export const events = [
   {
+    date: "2026-10-28",
+    endDate: "2026-10-29",
+    title: "Global Women Leadership Summit 2026",
+    location: "Safari Park Hotel, Nairobi – Simba Hall",
+    tag: "Upcoming Event",
+    excerpt: "Upcoming: Global Women Leadership Summit 2026 – 28–29 October 2026. The Summit brings together women leaders, policymakers, executives, entrepreneurs, innovators, professionals and development partners to advance purposeful leadership, innovation, economic empowerment and sustainable development through dialogue, learning, networking and strategic partnerships.",
+    image: "/safari.png",
+    website: "https://www.theglobalwomenleadershipsummit.com/",
+    registrationUrl: "https://www.theglobalwomenleadershipsummit.com/get-ticket",
+    fullDescription: `Upcoming: Global Women Leadership Summit 2026 – 28–29 October 2026.
+
+The Global Women Leadership Summit (GWLS) 2026 will bring together women leaders, policymakers, executives, entrepreneurs, innovators, development partners, professionals, academics, investors, and changemakers from Africa and beyond for two days of leadership, learning, connection, and collaboration.
+
+Under the theme “Leading with Purpose: Accelerating Women’s Leadership for a Sustainable Future,” the Summit will explore how purposeful leadership can drive innovation, strengthen institutions, advance inclusive economic growth, and inspire collaborative solutions to pressing global challenges.
+
+The programme will focus on women’s leadership and governance, economic empowerment and entrepreneurship, technology and digital transformation, health and well-being, education and skills development, women’s rights and social change, and climate action and sustainable development. Through high-level dialogue, practical learning, networking, mentorship, and strategic partnerships, delegates will gain knowledge, connections, and opportunities to strengthen their leadership capacity and create measurable impact.
+
+The Summit reflects a continued commitment to advancing women’s leadership, strengthening institutions, fostering innovation, building strategic partnerships, and creating a more inclusive, resilient, and sustainable future across Africa and beyond.`,
+  },
+  {
     date: "2026-07-31",
     endDate: "2026-08-01",
     title: "Baringo Women Empowerment Programme",
