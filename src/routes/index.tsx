@@ -570,9 +570,18 @@ function EventsSection() {
                               </span>
                             </div>
                             <div className="flex gap-2">
-                              <span className="flex-1 inline-flex justify-center items-center gap-1.5 rounded-full bg-gray-300 px-4 py-2 text-xs font-semibold text-gray-500 opacity-60">
-                                Register
-                              </span>
+                              {e.title === "Global Women Leadership Summit 2026" ? (
+                                <a
+                                  href="https://www.theglobalwomenleadershipsummit.com/get-ticket"
+                                  className="flex-1 inline-flex justify-center items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90"
+                                >
+                                  Register
+                                </a>
+                              ) : (
+                                <span className="flex-1 inline-flex justify-center items-center gap-1.5 rounded-full bg-gray-300 px-4 py-2 text-xs font-semibold text-gray-500 opacity-60">
+                                  Register
+                                </span>
+                              )}
                               <Link
                                 to={`/events/${idx.toString()}`}
                                 className="flex-1 inline-flex justify-center items-center gap-1.5 rounded-full border border-primary bg-transparent px-4 py-2 text-xs font-semibold text-primary hover:bg-primary/5"
@@ -633,9 +642,18 @@ function EventsSection() {
                           </span>
                         </div>
                         <div className="flex gap-2">
-                          <a className="flex-1 inline-flex justify-center items-center gap-1.5 rounded-full bg-gray-300 px-4 py-2 text-xs font-semibold text-gray-500 cursor-not-allowed opacity-60">
-                            Register
-                          </a>
+                          {e.title === "Global Women Leadership Summit 2026" ? (
+                            <a
+                              href="https://www.theglobalwomenleadershipsummit.com/get-ticket"
+                              className="flex-1 inline-flex justify-center items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90"
+                            >
+                              Register
+                            </a>
+                          ) : (
+                            <span className="flex-1 inline-flex justify-center items-center gap-1.5 rounded-full bg-gray-300 px-4 py-2 text-xs font-semibold text-gray-500 cursor-not-allowed opacity-60">
+                              Register
+                            </span>
+                          )}
                           <Link
                             to={`/events/${idx.toString()}`}
                             className="flex-1 inline-flex justify-center items-center gap-1.5 rounded-full border border-primary bg-transparent px-4 py-2 text-xs font-semibold text-primary hover:bg-primary/5"
