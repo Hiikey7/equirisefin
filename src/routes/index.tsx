@@ -70,7 +70,6 @@ function Home() {
       <EventsSection />
       <Testimonials />
       <CTA />
-      <TeamSection />
       <Partners />
       <FAQ />
     </>

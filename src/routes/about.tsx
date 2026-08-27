@@ -99,7 +99,7 @@ function About() {
 
   return (
     <>
-      <section className="pt-20 md:pt-28 pb-16 bg-stone/40">
+      <section id="about-equirise" className="scroll-mt-32 pt-20 md:pt-28 pb-16 bg-stone/40">
         <div className="container-x grid gap-14 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
             <p className="eyebrow">About EquiRise</p>
@@ -288,7 +288,7 @@ function About() {
         </div>
       </section>
 
-      <section className="py-20 md:py-28">
+      <section id="why-choose-us" className="scroll-mt-32 py-20 md:py-28">
         <div className="container-x grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
             <div className="aspect-[4/5] overflow-hidden rounded-3xl shadow-[var(--shadow-warm)]">
@@ -315,7 +315,7 @@ function About() {
         </div>
       </section>
 
-      <section className="py-20 md:py-28">
+      <section id="our-team" className="scroll-mt-32 py-20 md:py-28">
         <div className="container-x">
           <div>
             <p className="eyebrow">Meet the consultants behind</p>

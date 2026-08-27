@@ -4,19 +4,20 @@ import { Menu, X, ChevronDown } from "lucide-react";
 import { Logo } from "./Logo";
 import { serviceAreas } from "@/lib/content";
 
-type NavItem = { to: string; label: string; mega?: boolean };
+type NavItem = { to: string; label: string; mega?: boolean; aboutMenu?: boolean };
 const nav: NavItem[] = [
   { to: "/", label: "Home" },
   { to: "/services", label: "Our Services", mega: true },
   { to: "/events", label: "Events" },
   { to: "/gallery", label: "Gallery" },
-  { to: "/about", label: "About Us" },
+  { to: "/about", label: "About Us", aboutMenu: true },
 ];
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -43,7 +44,11 @@ export function Header() {
               key={item.to}
               className="relative"
               onMouseEnter={() => item.mega && setMegaOpen(true)}
-              onMouseLeave={() => item.mega && setMegaOpen(false)}
+              onMouseLeave={() => {
+                if (item.mega) setMegaOpen(false);
+                if (item.aboutMenu) setAboutOpen(false);
+              }}
+              onMouseOver={() => item.aboutMenu && setAboutOpen(true)}
             >
               <Link
                 to={item.to}
@@ -51,7 +56,7 @@ export function Header() {
                 activeProps={{ className: "px-3.5 py-2 text-base font-semibold text-green inline-flex items-center gap-1" }}
               >
                 {item.label}
-                {item.mega && <ChevronDown className="h-3.5 w-3.5" />}
+                {(item.mega || item.aboutMenu) && <ChevronDown className="h-3.5 w-3.5" />}
               </Link>
               {item.mega && megaOpen && (
                 <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-[min(90vw,780px)]">
@@ -73,6 +78,21 @@ export function Header() {
                             {s.tagline}
                           </span>
                         </span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {item.aboutMenu && aboutOpen && (
+                <div className="absolute left-1/2 top-full w-56 -translate-x-1/2 pt-2">
+                  <div className="rounded-2xl border border-border bg-card p-2 shadow-[var(--shadow-soft)]">
+                    {[
+                      ["/about#about-equirise", "About EquiRise"],
+                      ["/about#why-choose-us", "Why choose us"],
+                      ["/about#our-team", "Our team"],
+                    ].map(([href, label]) => (
+                      <a key={href} href={href} className="block rounded-xl px-4 py-3 text-sm font-semibold text-black transition-colors hover:bg-stone hover:text-green">
+                        {label}
                       </a>
                     ))}
                   </div>
@@ -104,14 +124,26 @@ export function Header() {
         <div className="lg:hidden border-t border-border bg-background">
           <div className="container-x py-4 flex flex-col gap-1">
             {nav.map((item) => (
-              <Link
-                key={item.to}
-                to={item.to}
-                onClick={() => setOpen(false)}
-                className="px-3 py-3 text-base font-medium text-foreground/90 border-b border-border/60 last:border-none"
-              >
-                {item.label}
-              </Link>
+              <div key={item.to}>
+                <Link
+                  to={item.to}
+                  onClick={() => setOpen(false)}
+                  className="block px-3 py-3 text-base font-medium text-black border-b border-border/60"
+                >
+                  {item.label}
+                </Link>
+                {item.aboutMenu && (
+                  <div className="ml-4 border-l border-border pl-2">
+                    {[
+                      ["/about#about-equirise", "About EquiRise"],
+                      ["/about#why-choose-us", "Why choose us"],
+                      ["/about#our-team", "Our team"],
+                    ].map(([href, label]) => (
+                      <a key={href} href={href} onClick={() => setOpen(false)} className="block px-3 py-2 text-sm text-black hover:text-green">{label}</a>
+                    ))}
+                  </div>
+                )}
+              </div>
             ))}
             <Link
               to="/contact"
