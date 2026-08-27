@@ -5,7 +5,7 @@ import { serviceAreas } from "@/lib/content";
 
 export function Footer() {
   return (
-    <footer className="mt-24 bg-ink text-ivory">
+    <footer className="bg-green-dark text-ivory">
       <div className="container-x py-16 grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <div className="[&_span]:!text-ivory">

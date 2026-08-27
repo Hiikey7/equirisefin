@@ -28,16 +28,16 @@ export function Header() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-background/95 backdrop-blur-md shadow-[var(--shadow-soft)]" : "bg-background/80 backdrop-blur-sm"
+        scrolled ? "bg-background/95 backdrop-blur-md shadow-[var(--shadow-soft)]" : "bg-background"
       }`}
       role="banner"
     >
-      <div className="container-x flex items-center justify-between h-18 py-3">
-        <Link to="/" className="shrink-0" aria-label="EquiRise home">
+      <div className="container-x flex items-center justify-between h-28 py-3">
+        <Link to="/" className="shrink-0 [&_img]:h-20" aria-label="EquiRise home">
           <Logo />
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-1">
+        <nav className="hidden lg:flex items-center gap-0.5">
           {nav.map((item) => (
             <div
               key={item.to}
@@ -47,8 +47,8 @@ export function Header() {
             >
               <Link
                 to={item.to}
-                className="px-3.5 py-2 text-[0.9rem] font-medium text-foreground/80 hover:text-green transition-colors inline-flex items-center gap-1"
-                activeProps={{ className: "px-3.5 py-2 text-[0.9rem] font-medium text-green inline-flex items-center gap-1" }}
+                className="px-3.5 py-2 text-base font-semibold text-black hover:text-green transition-colors inline-flex items-center gap-1"
+                activeProps={{ className: "px-3.5 py-2 text-base font-semibold text-green inline-flex items-center gap-1" }}
               >
                 {item.label}
                 {item.mega && <ChevronDown className="h-3.5 w-3.5" />}
@@ -85,7 +85,7 @@ export function Header() {
         <div className="hidden lg:flex items-center gap-2">
           <Link
             to="/contact"
-            className="inline-flex items-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-soft)] hover:brightness-105 transition"
+            className="inline-flex items-center rounded-full bg-green-dark px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-soft)] hover:bg-green transition"
           >
             Contact EquiRise
           </Link>
