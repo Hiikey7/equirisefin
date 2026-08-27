@@ -71,6 +71,7 @@ function Home() {
       <Testimonials />
       <CTA />
       <TeamSection />
+      <Partners />
       <FAQ />
     </>
   );
@@ -132,80 +133,29 @@ function Hero() {
 }
 
 function Partners() {
-  const topRowLogos = [
+  const partnerLogos = [
     "/partner/brand-logo-1.png",
     "/partner/brand-logo-2.png",
     "/partner/brand-logo-3.png",
     "/partner/brand-logo-4.png",
     "/partner/brand-logo-5.png",
     "/partner/Bidii Logo.png",
+    "/partner/g1.png",
+    "/partner/g2.png",
   ];
 
-  const secondRowLogos = ["/partner/g1.png", "/partner/g2.png"];
-
   return (
-    <section className="py-10 border-b border-border bg-background">
+    <section className="overflow-hidden border-y border-border bg-background py-12 md:py-16">
       <div className="container-x">
-        <p className="text-center text-xs uppercase tracking-[0.22em] font-semibold text-muted-foreground mb-8">
-          Trusted by partners committed to lasting impact
+        <p className="text-center text-xs font-semibold uppercase tracking-[0.22em] text-foreground">
+          Our trusted partners &amp; clients
         </p>
       </div>
-
-      <div className="container-x grid gap-2">
-        <div className="md:hidden overflow-hidden">
-          <div className="flex flex-nowrap" style={{ animation: "marquee 13s linear infinite" }}>
-            {[...topRowLogos, ...topRowLogos].map((logo, i) => {
-              const isSmallLogo = logo === "/partner/brand-logo-5.png";
-              return (
-                <div key={i} className="w-1/4 flex-shrink-0 flex items-center justify-center">
-                  <div className="h-20 flex items-center justify-center rounded-2xl bg-card px-3 py-2">
-                    <img
-                      src={logo}
-                      alt="Partner logo"
-                      className={
-                        isSmallLogo
-                          ? "h-auto w-auto max-h-[56px] max-w-[72px] object-contain opacity-100"
-                          : "h-full w-auto max-w-[100px] object-contain opacity-100"
-                      }
-                    />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-          <div className="mt-0 grid grid-cols-2 gap-0 justify-items-center">
-            {secondRowLogos.map((logo, i) => (
-              <div key={i} className="h-32 flex items-center justify-center">
-                <img
-                  src={logo}
-                  alt="Partner logo"
-                  className="h-full w-auto max-w-[140px] object-contain opacity-100"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="hidden md:grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6 items-center justify-items-center">
-          {topRowLogos.map((logo, i) => (
-            <div key={i} className="h-16 sm:h-20 flex items-center justify-center">
-              <img
-                src={logo}
-                alt="Partner logo"
-                className="h-full w-auto max-w-[160px] object-contain opacity-100"
-              />
-            </div>
-          ))}
-        </div>
-
-        <div className="hidden md:grid grid-cols-2 gap-1 justify-items-center">
-          {secondRowLogos.map((logo, i) => (
-            <div key={i} className="h-36 sm:h-40 flex items-center justify-center">
-              <img
-                src={logo}
-                alt="Partner logo"
-                className="h-full w-auto max-w-[300px] object-contain opacity-100"
-              />
+      <div className="relative left-1/2 mt-8 w-screen -translate-x-1/2 overflow-hidden border-t border-border">
+        <div className="flex w-max items-center" style={{ animation: "marquee 55s linear 5s infinite" }}>
+          {[...partnerLogos, ...partnerLogos].map((logo, i) => (
+            <div key={`${logo}-${i}`} className="flex h-36 w-[50vw] shrink-0 items-center justify-center border-r border-border px-8 sm:w-[33.333vw] lg:w-[20vw]">
+              <img src={logo} alt="Partner logo" className="max-h-24 max-w-[75%] object-contain" loading="lazy" />
             </div>
           ))}
         </div>
