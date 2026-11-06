@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
-import { serviceAreas, posts } from "@/lib/content";
+import { serviceAreas } from "@/lib/content";
 
 const BASE_URL = "";
 
@@ -12,13 +12,14 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/", changefreq: "weekly", priority: "1.0" },
           { path: "/services", changefreq: "monthly", priority: "0.9" },
           { path: "/about", changefreq: "monthly", priority: "0.8" },
-          { path: "/events", changefreq: "weekly", priority: "0.8" },
-          { path: "/blog", changefreq: "weekly", priority: "0.7" },
+          { path: "/initiatives", changefreq: "weekly", priority: "0.8" },
+          { path: "/her-contribution", changefreq: "weekly", priority: "0.9" },
+          { path: "/global-women-leadership-summit", changefreq: "weekly", priority: "0.9" },
+          { path: "/insights", changefreq: "weekly", priority: "0.7" },
           { path: "/gallery", changefreq: "monthly", priority: "0.6" },
           { path: "/careers", changefreq: "monthly", priority: "0.6" },
           { path: "/contact", changefreq: "monthly", priority: "0.7" },
           ...serviceAreas.map((s) => ({ path: `/services/${s.slug}`, changefreq: "monthly", priority: "0.7" })),
-          ...posts.map((p) => ({ path: `/blog/${p.slug}`, changefreq: "monthly", priority: "0.5" })),
         ];
         const urls = entries.map((e) =>
           `  <url>\n    <loc>${BASE_URL}${e.path}</loc>\n    <changefreq>${e.changefreq}</changefreq>\n    <priority>${e.priority}</priority>\n  </url>`

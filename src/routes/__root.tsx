@@ -62,9 +62,9 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
-const SITE_TITLE = "EquiRise Development Consulting Limited — People. Culture. Social Impact.";
+const SITE_TITLE = "EquiRise Development Consulting Limited — Building Inclusive Leadership. Creating Lasting Impact.";
 const SITE_DESC =
-  "EquiRise Development Consulting Limited is a Kenya-based consulting firm empowering people, strengthening organizations, and transforming communities across Africa.";
+  "EquiRise Development Consulting Limited is a Kenya-based development consulting institution working in leadership development, governance, gender equality, institutional strengthening and sustainable development. Home of Her Contribution and the Global Women Leadership Summit.";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
@@ -81,12 +81,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: SITE_TITLE },
       { name: "twitter:description", content: SITE_DESC },
-      { title: "EquiRise Development Consulting — People. Culture. Social Impact." },
-      { property: "og:title", content: "EquiRise Development Consulting — People. Culture. Social Impact." },
-      { name: "twitter:title", content: "EquiRise Development Consulting — People. Culture. Social Impact." },
-      { name: "description", content: "Empowering people, strengthening organizations, and transforming communities across Africa through consulting in leadership, culture, wellbeing, GESI, governance, and enterprise development." },
-      { property: "og:description", content: "Empowering people, strengthening organizations, and transforming communities across Africa through consulting in leadership, culture, wellbeing, GESI, governance, and enterprise development." },
-      { name: "twitter:description", content: "Empowering people, strengthening organizations, and transforming communities across Africa through consulting in leadership, culture, wellbeing, GESI, governance, and enterprise development." },
       { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/8dcf7a72-b681-4338-a04e-7dfb033c604e/id-preview-12082729--dd0234a9-077c-4e81-bc7e-a8f68e7a352d.lovable.app-1783363632490.png" },
       { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/8dcf7a72-b681-4338-a04e-7dfb033c604e/id-preview-12082729--dd0234a9-077c-4e81-bc7e-a8f68e7a352d.lovable.app-1783363632490.png" },
     ],

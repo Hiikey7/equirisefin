@@ -1,16 +1,9 @@
-import { useState, type ChangeEvent, type FormEvent } from "react";
-import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { serviceAreas } from "@/lib/content";
+import { useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, CheckCircle2, Sparkles, Target } from "lucide-react";
+import { industries, methodology, serviceAreas, serviceImages } from "@/lib/content";
 import { ConsultationForm } from "@/components/ConsultationForm";
 import heroImg from "@/assets/hero.jpg";
-
-const serviceImages: Record<string, string> = {
-  "leadership-organizational-development": "/1.jpg",
-  "governance-institutional-strengthening": "/2.jpg",
-  "gender-equality-social-inclusion": "/g.jpg",
-  "social-impact-community-climate": "/4.jpeg",
-};
 
 const serviceCopies = {
   "leadership-organizational-development": {
@@ -163,57 +156,62 @@ const serviceCopies = {
 
 type ServiceSlug = keyof typeof serviceCopies;
 
-function ServiceImpact({
+function ServiceBlock({
   service,
   copy,
+  index,
 }: {
-  service: typeof serviceAreas[number];
+  service: (typeof serviceAreas)[number];
   copy: (typeof serviceCopies)[ServiceSlug];
+  index: number;
 }) {
+  const flip = index % 2 === 1;
   return (
-    <section id={service.slug} className="py-12">
+    <section id={service.slug} className={`scroll-mt-32 py-20 md:py-28 ${flip ? "bg-ivory" : "bg-background"}`}>
       <div className="container-x">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.55fr)_minmax(0,0.45fr)] mb-16">
-          <div className="relative">
-            <div className="relative aspect-[3/4] lg:aspect-[4/3] overflow-hidden rounded-3xl">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+          <div className={`lg:col-span-6 ${flip ? "lg:order-2" : ""}`}>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem]">
               <img
                 src={serviceImages[service.slug] ?? "/PNG/5.jpeg"}
                 alt={service.title}
+                loading={index === 0 ? "eager" : "lazy"}
+                decoding="async"
                 className="h-full w-full object-cover"
               />
+              <span className="absolute left-5 top-5 rounded-full bg-white/95 px-4 py-1.5 text-sm font-bold text-green-dark">
+                {service.number}
+              </span>
             </div>
           </div>
-
-          <div>
-            <p className="eyebrow">{parseInt(service.number, 10)}.</p>
+          <div className={`lg:col-span-6 ${flip ? "lg:order-1" : ""}`}>
+            <p className="eyebrow">Practice area {service.number}</p>
             <h2 className="mt-4 display-lg">{service.title}</h2>
-            <p className="mt-8 text-base leading-relaxed text-muted-foreground">{service.description}</p>
-          </div>
-
-          <div className="lg:col-span-2 space-y-4 text-muted-foreground">
-            {copy.intro.map((paragraph) => (
-              <p key={paragraph} className="text-base leading-relaxed">
-                {paragraph}
-              </p>
-            ))}
+            <p className="mt-4 text-lg font-semibold text-green-dark">{copy.subtitle}</p>
+            <div className="mt-6 space-y-4 text-base leading-relaxed text-foreground/80 md:text-lg">
+              {copy.intro.slice(0, 2).map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
           </div>
         </div>
 
-        <div>
-          <h3 className="text-2xl font-display font-bold text-foreground mb-10">
-            We are committed to this work:
-          </h3>
-          <div className="grid gap-10 md:grid-cols-2">
-            {copy.highlights.map((item) => (
-              <div key={item.title} className="flex gap-4">
-                <CheckCircle2 className="h-6 w-6 text-green shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-semibold text-foreground text-base">{item.title}</p>
-                  <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{item.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {copy.highlights.map((item) => (
+            <div key={item.title} className={`rounded-[1.35rem] p-6 ${flip ? "bg-white" : "border border-border"}`}>
+              <CheckCircle2 className="h-6 w-6 text-green" />
+              <p className="mt-4 text-base font-semibold">{item.title}</p>
+              <p className="mt-2 text-sm leading-relaxed text-foreground/70">{item.description}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-6 flex flex-col gap-4 rounded-[1.35rem] bg-green-dark p-7 text-ivory md:flex-row md:items-center">
+          <Target className="h-7 w-7 shrink-0 text-amber" />
+          <p className="flex-1 text-base leading-relaxed text-ivory/90">
+            <span className="font-semibold text-ivory">Outcomes: </span>
+            {copy.outcomes}
+          </p>
         </div>
       </div>
     </section>
@@ -223,11 +221,18 @@ function ServiceImpact({
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Our Solutions — EquiRise Development Consulting Limited" },
-      { name: "description", content: "EquiRise Development Consulting Limited transforms organizations through practical, inclusive, and sustainable solutions across leadership, governance, gender equality and social impact." },
+      { title: "Our Services — EquiRise Development Consulting Limited" },
+      {
+        name: "description",
+        content:
+          "Leadership & organizational development, governance & institutional strengthening, gender equality & social inclusion, and social impact & climate resilience consulting from EquiRise Development Consulting Limited.",
+      },
       { name: "author", content: "EquiRise Development Consulting Limited" },
-      { property: "og:title", content: "Our Solutions — EquiRise Development Consulting Limited" },
-      { property: "og:description", content: "Practical, tailored solutions that help organizations build stronger leaders, institutions, and communities." },
+      { property: "og:title", content: "Our Services — EquiRise Development Consulting Limited" },
+      {
+        property: "og:description",
+        content: "Practical, tailored solutions that help organizations build stronger leaders, institutions, and communities.",
+      },
     ],
   }),
   component: Services,
@@ -235,133 +240,106 @@ export const Route = createFileRoute("/services")({
 
 function Services() {
   const [consultationOpen, setConsultationOpen] = useState(false);
-  const [formState, setFormState] = useState({
-    fullName: "",
-    email: "",
-    organization: "",
-    phone: "",
-    message: "",
-  });
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleChange = (field: keyof typeof formState) => (
-    event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    setFormState((current) => ({ ...current, [field]: event.target.value }));
-  };
-
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 3000);
-  };
 
   return (
     <>
-      <section className="relative pt-20 md:pt-28">
-        <div className="absolute inset-0 overflow-hidden">
-          <img src={heroImg} alt="Our solutions" className="h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-slate-950/75" />
-        </div>
-        <div className="container-x relative z-10 py-28 text-center text-white">
-          <p className="eyebrow text-white/80">Our Solutions</p>
-          <h1 className="mt-4 display-xl text-white">
-            Transforming Organizations Through Practical, Inclusive, and Sustainable Solutions
+      {/* Hero */}
+      <section className="relative isolate overflow-hidden bg-green-dark text-ivory">
+        <img src={heroImg} alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+        <div className="absolute inset-0 -z-10 gradient-hero-overlay" />
+        <div className="container-x py-24 md:py-32">
+          <p className="inline-flex items-center rounded-full border border-ivory/25 bg-ivory/10 px-4 py-1.5 text-sm font-semibold text-ivory">
+            <Sparkles className="mr-2 h-4 w-4" /> Our Services
+          </p>
+          <h1 className="mt-6 max-w-3xl text-[clamp(2.4rem,5vw,4.25rem)] font-bold leading-[0.98] tracking-[-0.04em] text-ivory">
+            Practical, inclusive and sustainable solutions.
           </h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-ivory/80">
+            Four practice areas that strengthen leadership, institutions and communities — each tailored to your context.
+          </p>
+          <nav className="mt-10 grid max-w-4xl gap-3 sm:grid-cols-2" aria-label="Practice areas">
+            {serviceAreas.map((s) => (
+              <a
+                key={s.slug}
+                href={`#${s.slug}`}
+                className="group flex items-center gap-4 rounded-2xl border border-ivory/15 bg-ivory/10 p-4 backdrop-blur transition hover:bg-ivory/20"
+              >
+                <span className="text-sm font-bold text-amber">{s.number}</span>
+                <span className="flex-1 text-sm font-semibold text-ivory">{s.title}</span>
+                <ArrowRight className="h-4 w-4 text-ivory/70 transition group-hover:translate-x-1" />
+              </a>
+            ))}
+          </nav>
         </div>
       </section>
 
-      <div className="container-x space-y-16 py-16">
-        {serviceAreas.map((service) => {
-          const copy = serviceCopies[service.slug as ServiceSlug];
-          return <ServiceImpact key={service.slug} service={service} copy={copy} />;
-        })}
-      </div>
+      {serviceAreas.map((service, i) => (
+        <ServiceBlock key={service.slug} service={service} copy={serviceCopies[service.slug as ServiceSlug]} index={i} />
+      ))}
 
-      <section className="bg-green-dark py-20">
+      {/* How we deliver */}
+      <section className="bg-green-dark py-20 text-ivory md:py-28">
         <div className="container-x">
-          <div className="rounded-[2rem] border border-green/20 bg-green p-10 shadow-sm">
-            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-              <div>
-                <p className="eyebrow text-white/80">Talk to us</p>
-                <h2 className="mt-4 text-3xl font-semibold text-white">Ready to turn strategy into sustained change?</h2>
+          <p className="eyebrow-light">How we deliver</p>
+          <h2 className="mt-4 max-w-2xl display-lg text-ivory">A collaborative process, from understanding to lasting support.</h2>
+          <ol className="mt-12 grid gap-4 md:grid-cols-5">
+            {methodology.map((m) => (
+              <li key={m.step} className="rounded-[1.35rem] border border-ivory/10 bg-ivory/5 p-6">
+                <span className="text-3xl font-semibold text-amber">{m.step}</span>
+                <h3 className="mt-4 text-lg font-semibold text-ivory">{m.t}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ivory/75">{m.d}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Who we serve */}
+      <section className="py-20 md:py-28">
+        <div className="container-x">
+          <p className="eyebrow">Who we serve</p>
+          <h2 className="mt-4 display-lg">Sectors we work with</h2>
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {industries.map((ind) => (
+              <div key={ind.name} className="rounded-[1.35rem] border border-border p-6">
+                <h3 className="text-base font-semibold leading-snug">{ind.name}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-foreground/70">{ind.d}</p>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="pb-20 md:pb-28">
+        <div className="container-x">
+          <div className="flex flex-col gap-8 rounded-[1.75rem] bg-ivory p-10 md:p-14 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <p className="eyebrow">Talk to us</p>
+              <h2 className="mt-4 max-w-2xl display-lg">Ready to turn strategy into sustained change?</h2>
+              <p className="mt-4 max-w-xl text-lg text-foreground/70">
+                Tell us about your goals and we'll shape a practical way forward. We usually respond within one working day.
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
               <button
                 type="button"
                 onClick={() => setConsultationOpen(true)}
-                className="inline-flex items-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-green transition hover:bg-slate-100"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-green-dark px-7 py-4 text-sm font-bold text-white transition hover:bg-green"
               >
-                Get started
+                Request a Consultation <ArrowRight className="h-4 w-4" />
               </button>
+              <Link
+                to="/contact"
+                className="inline-flex items-center justify-center rounded-full border border-green-dark px-7 py-4 text-sm font-semibold text-green-dark transition hover:bg-white"
+              >
+                Contact Us
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="container-x py-20">
-        <div className="rounded-[2rem] border border-border bg-card p-10 shadow-sm">
-          <div className="grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:items-start">
-            <div>
-              <p className="eyebrow">Contact form</p>
-              <h2 className="mt-4 text-3xl font-semibold text-foreground">Send us a message</h2>
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground">
-                Tell us about your needs, challenges, or the change you want to make. We usually respond within one working day.
-              </p>
-            </div>
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="grid gap-4 md:grid-cols-2">
-                <input
-                  type="text"
-                  placeholder="Full name"
-                  value={formState.fullName}
-                  onChange={handleChange("fullName")}
-                  className="w-full rounded-2xl border border-border bg-background px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-green/30"
-                  required
-                />
-                <input
-                  type="email"
-                  placeholder="Email"
-                  value={formState.email}
-                  onChange={handleChange("email")}
-                  className="w-full rounded-2xl border border-border bg-background px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-green/30"
-                  required
-                />
-              </div>
-              <div className="grid gap-4 md:grid-cols-2">
-                <input
-                  type="text"
-                  placeholder="Organization"
-                  value={formState.organization}
-                  onChange={handleChange("organization")}
-                  className="w-full rounded-2xl border border-border bg-background px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-green/30"
-                />
-                <input
-                  type="tel"
-                  placeholder="Phone"
-                  value={formState.phone}
-                  onChange={handleChange("phone")}
-                  className="w-full rounded-2xl border border-border bg-background px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-green/30"
-                />
-              </div>
-              <textarea
-                placeholder="Tell us more"
-                rows={5}
-                value={formState.message}
-                onChange={handleChange("message")}
-                className="w-full rounded-2xl border border-border bg-background px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-green/30"
-                required
-              />
-              <button
-                type="submit"
-                className="inline-flex items-center justify-center rounded-full bg-green px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-emerald-500 transition"
-              >
-                {submitted ? "Message sent" : "Send message"}
-              </button>
-              {submitted && <p className="text-sm text-green">Thanks! Your message is on its way.</p>}
-            </form>
-          </div>
-        </div>
-      </section>
       <ConsultationForm open={consultationOpen} onOpenChange={setConsultationOpen} />
     </>
   );

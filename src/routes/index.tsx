@@ -10,7 +10,6 @@ import {
   Compass,
   CheckCircle2,
   Quote,
-  CalendarDays,
   MapPin,
   ChevronRight,
   ChevronDown,
@@ -18,30 +17,23 @@ import {
   Minus,
   Plus,
 } from "lucide-react";
-import { useState } from "react";
-import Autoplay from "embla-carousel-autoplay";
+import { useEffect, useState } from "react";
 import heroImg from "@/assets/hero.jpg";
 import impactImg from "@/assets/impact.jpg";
 import communityImg from "@/assets/community.jpg";
-import { serviceAreas, testimonials, events, faqs } from "@/lib/content";
+import { serviceAreas, serviceImages, testimonials, faqs } from "@/lib/content";
+import { FlagshipCards } from "@/components/FlagshipVisuals";
 import { ConsultationForm } from "@/components/ConsultationForm";
 import { BookTrainingForm } from "@/components/BookTrainingForm";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "EquiRise Development Consulting Limited — People. Culture. Social Impact." },
+      { title: "EquiRise Development Consulting Limited — Building Inclusive Leadership. Creating Lasting Impact." },
       {
         name: "description",
         content:
-          "EquiRise Development Consulting Limited empowers people, strengthens organizations, and transforms communities across Africa through consulting in leadership, culture, wellbeing, GESI, governance, and enterprise development.",
+          "EquiRise Development Consulting Limited works with governments, institutions, organisations and communities to strengthen leadership, advance gender equality, promote institutional development and deliver sustainable social impact. Home of Her Contribution and the Global Women Leadership Summit.",
       },
       { name: "author", content: "EquiRise Development Consulting Limited" },
     ],
@@ -51,12 +43,6 @@ export const Route = createFileRoute("/")({
 
 const serviceIcons = [Compass, HeartHandshake, ShieldCheck, Building2, Users, Rocket];
 
-const serviceImages: Record<string, string> = {
-  "leadership-organizational-development": "/1.jpg",
-  "governance-institutional-strengthening": "/2.jpg",
-  "gender-equality-social-inclusion": "/g.jpg",
-  "social-impact-community-climate": "/4.jpeg",
-};
 
 function Home() {
   return (
@@ -64,47 +50,84 @@ function Home() {
       <Hero />
 
       <Services />
+      <FlagshipPlatforms />
       <Impact />
       <WhyUs />
       <HowWeWork />
-      <EventsSection />
+      <MidCTA />
       <Testimonials />
-      <CTA />
       <Partners />
       <FAQ />
     </>
   );
 }
 
+/** Hero background slides — swap or add images here. */
+const heroSlides = [
+  { src: heroImg, position: "object-[64%_center] md:object-center" },
+  { src: communityImg, position: "object-center" },
+  { src: "/iwd2026/1000991141.jpg", position: "object-[70%_center] md:object-center" },
+  // GWLS 2026 group photo — web-sized copy of /public/global.jpg
+  { src: "/global-1920.jpg", position: "object-[60%_center] md:object-center" },
+];
+const HERO_INTERVAL_MS = 6000;
+
 function Hero() {
   const [consultationOpen, setConsultationOpen] = useState(false);
   const [trainingOpen, setTrainingOpen] = useState(false);
+  const [slide, setSlide] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => setSlide((s) => (s + 1) % heroSlides.length), HERO_INTERVAL_MS);
+    return () => window.clearInterval(id);
+  }, [slide]);
 
   return (
     <>
       <section className="relative left-1/2 isolate flex min-h-[calc(100svh-7rem)] w-screen max-w-none -translate-x-1/2 flex-col justify-center overflow-hidden bg-green-dark">
         <div className="absolute inset-0 -z-10">
-          <img
-            src={heroImg}
-            alt=""
-            className="h-full w-full object-cover object-[64%_center] md:object-center"
-            width={1600}
-            height={1200}
-          />
+          {heroSlides.map((s, i) => (
+            <img
+              key={s.src}
+              src={s.src}
+              alt=""
+              aria-hidden
+              fetchPriority={i === 0 ? "high" : "low"}
+              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[1200ms] ease-in-out ${s.position} ${
+                i === slide ? "opacity-100" : "opacity-0"
+              }`}
+              width={1600}
+              height={1200}
+            />
+          ))}
           <div className="absolute inset-0 gradient-hero-overlay" />
+        </div>
+        <div className="absolute bottom-8 left-1/2 flex -translate-x-1/2 gap-2" role="tablist" aria-label="Hero images">
+          {heroSlides.map((s, i) => (
+            <button
+              key={s.src}
+              type="button"
+              role="tab"
+              aria-selected={i === slide}
+              aria-label={`Show image ${i + 1}`}
+              onClick={() => setSlide(i)}
+              className={`h-2 rounded-full transition-all ${i === slide ? "w-8 bg-amber" : "w-2 bg-ivory/50 hover:bg-ivory/80"}`}
+            />
+          ))}
         </div>
         <div className="container-x py-16 md:py-20">
           <div className="max-w-[650px]">
           <p className="inline-flex rounded-full border border-ivory/25 bg-ivory/10 px-3 py-1.5 text-[0.65rem] md:text-xs font-semibold uppercase tracking-[0.16em] text-ivory">
-            People · Culture · Social Impact
+            Development Consulting · Leadership · Governance · Gender Equality
           </p>
           <h1 className="mt-6 text-[clamp(2.7rem,6vw,5rem)] font-bold leading-[.92] tracking-[-.045em] text-ivory">
-            Building inclusive leadership. <span className="text-amber">Creating lasting impact.</span>
+            Building Inclusive Leadership. <span className="text-amber">Creating Lasting Impact.</span>
           </h1>
           <p className="mt-6 text-base md:text-lg text-ivory/80 max-w-xl leading-relaxed">
-            EquiRise Development Consulting Limited partners with organizations, governments,
-            development agencies, and communities to strengthen leadership, build institutional
-            capacity, and deliver sustainable social impact.
+            EquiRise Development Consulting Limited works with institutions, governments,
+            organisations and communities to strengthen leadership, advance gender equality,
+            promote institutional development and deliver sustainable social impact.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <button
@@ -121,6 +144,12 @@ function Hero() {
               Book a Training
             </button>
           </div>
+          <a
+            href="#flagship-platforms"
+            className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-ivory/85 underline-offset-4 hover:underline"
+          >
+            Explore our flagship platforms <ArrowRight className="h-4 w-4" />
+          </a>
           </div>
         </div>
       </section>
@@ -495,197 +524,81 @@ function HowWeWork() {
   );
 }
 
-function EventsSection() {
+function FlagshipPlatforms() {
   return (
-    <section className="py-20 md:py-28 bg-green-dark text-ivory">
+    <section id="flagship-platforms" className="scroll-mt-32 py-20 md:py-28 bg-background">
       <div className="container-x">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div className="max-w-2xl">
-            <p className="eyebrow-light">Upcoming events</p>
-            <h2 className="mt-4 display-lg text-ivory">Learn with peers who lead.</h2>
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <p className="inline-flex items-center rounded-full border border-green/20 bg-white px-4 py-1.5 text-sm font-semibold text-green-dark">
+              <Sparkles className="mr-2 h-4 w-4" /> Our flagship platforms
+            </p>
+            <h2 className="mt-5 text-[clamp(2rem,3.4vw,3rem)] font-bold leading-[1.04] tracking-[-0.03em]">
+              Two annual platforms advancing women's leadership and influence.
+            </h2>
           </div>
-          <Link
-            to="/events"
-            className="inline-flex items-center gap-1.5 rounded-full border border-ivory/30 px-5 py-2.5 text-sm font-semibold text-ivory"
-          >
-            View all events <ArrowRight className="h-4 w-4" />
-          </Link>
+          <p className="text-base leading-relaxed text-muted-foreground md:text-lg lg:col-span-5">
+            Convened by EquiRise, each platform has its own identity and purpose — and both carry our mission of
+            inclusive leadership and lasting impact.
+          </p>
         </div>
-
         <div className="mt-12">
-          {/* Mobile: carousel */}
-          <div className="block md:hidden relative">
-            <Carousel
-              className="w-full"
-              opts={{
-                align: "start",
-                loop: false,
-                containScroll: "trimSnaps",
-              }}
-              plugins={[
-                Autoplay({
-                  delay: 6000,
-                }),
-              ]}
-            >
-              <CarouselContent className="space-x-6">
-                {events.map((e, idx) => {
-                  const d = new Date(e.date);
-                  const statusLabel = d > new Date() ? "Upcoming" : "Completed";
-                  const dateText = e.endDate
-                    ? `${d.toLocaleDateString("en", { day: "numeric", month: "long" })} – ${new Date(e.endDate).toLocaleDateString("en", { day: "numeric", month: "long", year: "numeric" })}`
-                    : d.toLocaleDateString("en", {
-                        day: "numeric",
-                        month: "long",
-                        year: "numeric",
-                      });
+          <FlagshipCards />
+        </div>
+      </div>
+    </section>
+  );
+}
 
-                  return (
-                    <CarouselItem key={e.title} className="w-[85%] sm:w-[60%]">
-                      <article className="rounded-2xl border border-border bg-card overflow-hidden hover:shadow-[var(--shadow-warm)] transition-all flex flex-col h-full">
-                        <div className="aspect-[16/9] bg-gradient-to-br from-green/80 via-amber to-orange-light relative overflow-hidden">
-                          {e.image ? (
-                            <img
-                              src={e.image}
-                              alt={e.title}
-                              className="h-full w-full object-cover"
-                            />
-                          ) : (
-                            <div className="h-full w-full" />
-                          )}
-                          <div className="absolute top-4 left-4 rounded-lg bg-card px-3 py-2 text-center shadow-[var(--shadow-soft)]">
-                            <p className="font-display text-xl font-bold leading-none text-green">
-                              {d.getDate()}
-                            </p>
-                            <p className="text-[0.65rem] uppercase tracking-widest text-muted-foreground mt-1">
-                              {d.toLocaleString("en", { month: "short" })}
-                            </p>
-                          </div>
-                          <span className="absolute top-4 right-4 rounded-full bg-ivory/95 px-3 py-1 text-xs font-semibold text-green-dark">
-                            {statusLabel}
-                          </span>
-                        </div>
-                        <div className="flex flex-col flex-1 p-6 md:p-8 space-y-4">
-                          <div>
-                            <h2 className="font-display text-lg md:text-xl font-semibold">
-                              {e.title}
-                            </h2>
-                          </div>
-                          <div className="flex-1">
-                            <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3">
-                              {e.excerpt}
-                            </p>
-                          </div>
-                          <div className="space-y-3">
-                            <div className="flex flex-col gap-2 text-xs text-muted-foreground">
-                              <span className="inline-flex items-center gap-1.5">
-                                <CalendarDays className="h-3 w-3" /> {dateText}
-                              </span>
-                              <span className="inline-flex items-center gap-1.5">
-                                <MapPin className="h-3 w-3" /> {e.location}
-                              </span>
-                            </div>
-                            <div className="flex gap-2">
-                              {e.title === "Global Women Leadership Summit 2026" ? (
-                                <a
-                                  href="https://www.theglobalwomenleadershipsummit.com/get-ticket"
-                                  className="flex-1 inline-flex justify-center items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90"
-                                >
-                                  Register
-                                </a>
-                              ) : (
-                                <span className="flex-1 inline-flex justify-center items-center gap-1.5 rounded-full bg-gray-300 px-4 py-2 text-xs font-semibold text-gray-500 opacity-60">
-                                  Register
-                                </span>
-                              )}
-                              <Link
-                                to={`/events/${idx.toString()}`}
-                                className="flex-1 inline-flex justify-center items-center gap-1.5 rounded-full border border-primary bg-transparent px-4 py-2 text-xs font-semibold text-primary hover:bg-primary/5"
-                              >
-                                View Details
-                              </Link>
-                            </div>
-                          </div>
-                        </div>
-                      </article>
-                    </CarouselItem>
-                  );
-                })}
-              </CarouselContent>
-              <CarouselPrevious className="flex md:hidden" />
-              <CarouselNext className="flex md:hidden" />
-            </Carousel>
-          </div>
+function MidCTA() {
+  const [consultationOpen, setConsultationOpen] = useState(false);
+  const [trainingOpen, setTrainingOpen] = useState(false);
 
-          {/* Desktop: grid */}
-          <div className="hidden md:block mt-8">
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-              {events.map((e, idx) => {
-                const d = new Date(e.date);
-                const statusLabel = d > new Date() ? "Upcoming" : "Completed";
-                const dateText = e.endDate
-                  ? `${d.toLocaleDateString("en", { day: "numeric", month: "long" })} – ${new Date(e.endDate).toLocaleDateString("en", { day: "numeric", month: "long", year: "numeric" })}`
-                  : d.toLocaleDateString("en", { day: "numeric", month: "long", year: "numeric" });
-                return (
-                  <article
-                    key={e.title}
-                    className="rounded-2xl border border-border bg-card overflow-hidden hover:shadow-[var(--shadow-soft)] transition flex flex-col"
-                  >
-                    {e.image && (
-                      <div className="aspect-[16/9] w-full overflow-hidden relative">
-                        <img src={e.image} alt={e.title} className="h-full w-full object-cover" />
-                        <div className="absolute top-3 right-3 inline-flex rounded-full bg-green px-3 py-1 text-xs font-semibold text-white">
-                          {statusLabel}
-                        </div>
-                      </div>
-                    )}
-                    <div className="flex flex-col flex-1 p-6 md:p-8 space-y-4">
-                      <div>
-                        <h2 className="font-display text-lg md:text-xl font-semibold">{e.title}</h2>
-                      </div>
-                      <div className="flex-1">
-                        <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3">
-                          {e.excerpt}
-                        </p>
-                      </div>
-                      <div className="space-y-3">
-                        <div className="flex flex-col gap-2 text-xs text-muted-foreground">
-                          <span className="inline-flex items-center gap-1.5">
-                            <CalendarDays className="h-3 w-3" /> {dateText}
-                          </span>
-                          <span className="inline-flex items-center gap-1.5">
-                            <MapPin className="h-3 w-3" /> {e.location}
-                          </span>
-                        </div>
-                        <div className="flex gap-2">
-                          {e.title === "Global Women Leadership Summit 2026" ? (
-                            <a
-                              href="https://www.theglobalwomenleadershipsummit.com/get-ticket"
-                              className="flex-1 inline-flex justify-center items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90"
-                            >
-                              Register
-                            </a>
-                          ) : (
-                            <span className="flex-1 inline-flex justify-center items-center gap-1.5 rounded-full bg-gray-300 px-4 py-2 text-xs font-semibold text-gray-500 cursor-not-allowed opacity-60">
-                              Register
-                            </span>
-                          )}
-                          <Link
-                            to={`/events/${idx.toString()}`}
-                            className="flex-1 inline-flex justify-center items-center gap-1.5 rounded-full border border-primary bg-transparent px-4 py-2 text-xs font-semibold text-primary hover:bg-primary/5"
-                          >
-                            View Details
-                          </Link>
-                        </div>
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
+  return (
+    <section className="bg-ivory pb-20 md:pb-28">
+      <div className="container-x">
+        <div className="relative isolate overflow-hidden rounded-[1.5rem] bg-green-dark">
+          <img
+            src={impactImg}
+            alt=""
+            aria-hidden
+            loading="lazy"
+            className="absolute inset-0 -z-10 h-full w-full object-cover opacity-25"
+          />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-green-dark via-green-dark/90 to-green-dark/60" />
+          <div className="grid gap-8 p-10 md:p-14 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7">
+              <p className="eyebrow-light">Work with us</p>
+              <h2 className="mt-4 text-[clamp(1.9rem,3.2vw,2.8rem)] font-bold leading-[1.05] tracking-[-0.03em] text-ivory">
+                Ready to strengthen your leadership, institution or programme?
+              </h2>
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-ivory/80 md:text-lg">
+                Start with a conversation. We'll listen to your goals and context, then shape a practical way forward.
+              </p>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
+              <button
+                type="button"
+                onClick={() => setConsultationOpen(true)}
+                className="group inline-flex items-center justify-center gap-2 rounded-full bg-amber px-6 py-3.5 text-sm font-bold text-green-dark transition hover:brightness-105"
+              >
+                Request a Consultation
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setTrainingOpen(true)}
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-ivory/40 bg-ivory/10 px-6 py-3.5 text-sm font-semibold text-ivory transition hover:bg-ivory/20"
+              >
+                Book a Training
+              </button>
             </div>
           </div>
         </div>
       </div>
+
+      <ConsultationForm open={consultationOpen} onOpenChange={setConsultationOpen} />
+      <BookTrainingForm open={trainingOpen} onOpenChange={setTrainingOpen} />
     </section>
   );
 }
@@ -750,112 +663,6 @@ function Testimonials() {
   );
 }
 
-function CTA() {
-  return (
-    <section className="py-16 md:py-20 bg-background">
-      <div className="container-x">
-        <div className="relative overflow-hidden rounded-2xl bg-green-dark shadow-[var(--shadow-warm)]">
-          <div className="relative grid gap-8 p-10 md:p-16 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-8">
-              <p className="eyebrow-light">Start the conversation</p>
-              <h2 className="mt-4 display-lg text-ivory">
-                Let's build the workplace, institution, or enterprise{" "}
-                <span className="italic font-normal">your mission deserves.</span>
-              </h2>
-            </div>
-            <div className="lg:col-span-4 flex flex-col gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-ivory px-6 py-4 text-sm font-semibold text-ink hover:brightness-95 transition"
-              >
-                Request a Consultation <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                to="/events"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-ivory/70 px-6 py-4 text-sm font-semibold text-ivory hover:bg-ivory/10 transition"
-              >
-                Book a Training
-              </Link>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function TeamSection() {
-  const team = [
-    {
-      name: "Mary Gloria Awinja, MCIPS",
-      role: "Founder & Principal Consultant",
-      image: "/team/gloria.png",
-      href: "/team/mary-gloria-awinja",
-    },
-    {
-      name: "Dr. Mary Keah Otieno",
-      role: "Medical Doctor & Holistic Weight Management Specialist",
-      image: "/team/mary.png",
-      href: "/team/dr-mary-keah-otieno",
-    },
-    {
-      name: "Dr. Samson Ndonye",
-      role: "Governance, Organizational Development & Capacity Building Consultant",
-      image: "/team/role1.png",
-      href: "/team/member-4",
-    },
-    {
-      name: "Dr. Margaret Kagwe Njuguna",
-      role: "Mental Health & Psychosocial Wellbeing Consultant",
-      image: "/team/role2.png",
-      href: "/team/member-5",
-    },
-    {
-      name: "Salome Ayany, CPM, CHRP-K",
-      role: "Organizational Development & Operations Consultant",
-      image: "/team/salome.png",
-      href: "/team/salome-ayany",
-    },
-  ];
-
-  return (
-    <section className="py-20 md:py-28 bg-background">
-      <div className="container-x">
-        <div className="flex flex-col gap-3 md:gap-0 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="eyebrow">Meet the team</p>
-            <h2 className="mt-3 display-lg">The consultants shaping EquiRise.</h2>
-          </div>
-          <Link
-            to="/about#team"
-            className="hidden md:inline-flex items-center gap-2 text-sm font-semibold text-green hover:underline"
-          >
-            View full team
-          </Link>
-        </div>
-
-        <div className="mt-10 flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth -mx-4 px-4 md:mx-0 md:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {team.map((member) => (
-            <Link
-              key={member.name}
-              to={member.href}
-              className="snap-start shrink-0 w-[80%] sm:w-[45%] md:w-[calc(20%-0.75rem)] rounded-2xl border border-border bg-card overflow-hidden shadow-sm transition hover:-translate-y-1"
-            >
-              <div className="aspect-[4/5] overflow-hidden">
-                <img src={member.image} alt={member.name} className="h-full w-full object-cover" />
-              </div>
-              <div className="p-5">
-                <h3 className="text-lg font-semibold leading-snug">{member.name}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{member.role}</p>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
   return (
@@ -901,5 +708,3 @@ function FAQ() {
   );
 }
 
-// prevent unused imports
-void ChevronRight;

@@ -103,6 +103,14 @@ export const serviceAreas: ServiceArea[] = [
   },
 ];
 
+/** Photo for each practice area (homepage cards + Services page). Web-sized copies. */
+export const serviceImages: Record<string, string> = {
+  "leadership-organizational-development": "/1-1600.jpg",
+  "governance-institutional-strengthening": "/2-1500.jpg",
+  "gender-equality-social-inclusion": "/g.jpg",
+  "social-impact-community-climate": "/4.jpeg",
+};
+
 export const industries = [
   {
     name: "Government Ministries & State Corporations",
@@ -146,34 +154,58 @@ export const methodology = [
   { step: "05", t: "Support", d: "We provide follow-up, coaching, and learning to sustain results over time." },
 ];
 
-export const events = [
+/**
+ * Programme categories used on the "Our Initiatives" page.
+ *  - flagship:   EquiRise annual flagship platforms (each has its own page via `href`)
+ *  - programme:  development programmes & initiatives
+ *  - engagement: institutional engagements & activities
+ */
+export type EventCategory = "flagship" | "programme" | "engagement";
+
+export type EventItem = {
+  date: string;
+  endDate?: string;
+  title: string;
+  location: string;
+  tag: string;
+  category: EventCategory;
+  excerpt: string;
+  image?: string;
+  /** If set, cards link here instead of the generic /events/:id detail page. */
+  href?: string;
+  website?: string;
+  registrationUrl?: string;
+  fullDescription?: string;
+  partners?: { name: string; url: string; role: string }[];
+  mediaCoverage?: { name: string; url: string }[];
+};
+
+export const events: EventItem[] = [
   {
-    date: "2026-10-28",
-    endDate: "2026-10-29",
+    date: "2026-10-29",
+    endDate: "2026-10-30",
     title: "Global Women Leadership Summit 2026",
-    location: "Safari Park Hotel, Nairobi – Simba Hall",
-    tag: "Upcoming Event",
-    excerpt: "Upcoming: Global Women Leadership Summit 2026 – 28–29 October 2026. The Summit brings together women leaders, policymakers, executives, entrepreneurs, innovators, professionals and development partners to advance purposeful leadership, innovation, economic empowerment and sustainable development through dialogue, learning, networking and strategic partnerships.",
-    image: "/safari.png",
+    location: "Glee Hotel, Runda, Nairobi, Kenya",
+    tag: "Inaugural Edition",
+    category: "flagship",
+    href: "/global-women-leadership-summit",
+    excerpt:
+      "The inaugural Global Women Leadership Summit, held 29–30 October 2026 at Glee Hotel, Runda, Nairobi, convened women leaders, policymakers, executives, entrepreneurs, innovators and development partners under the theme Lead. Innovate. Transform.",
     website: "https://www.theglobalwomenleadershipsummit.com/",
-    registrationUrl: "https://www.theglobalwomenleadershipsummit.com/get-ticket",
-    fullDescription: `Upcoming: Global Women Leadership Summit 2026 – 28–29 October 2026.
+    fullDescription: `The inaugural Global Women Leadership Summit (GWLS) was held on 29–30 October 2026 at Glee Hotel, Runda, Nairobi, Kenya.
 
-The Global Women Leadership Summit (GWLS) 2026 will bring together women leaders, policymakers, executives, entrepreneurs, innovators, development partners, professionals, academics, investors, and changemakers from Africa and beyond for two days of leadership, learning, connection, and collaboration.
+The Summit brought together women leaders, policymakers, executives, entrepreneurs, innovators, development partners, professionals, academics, investors and changemakers from Africa and beyond for two days of leadership, learning, connection and collaboration under the theme “Lead. Innovate. Transform.”
 
-Under the theme “Leading with Purpose: Accelerating Women’s Leadership for a Sustainable Future,” the Summit will explore how purposeful leadership can drive innovation, strengthen institutions, advance inclusive economic growth, and inspire collaborative solutions to pressing global challenges.
-
-The programme will focus on women’s leadership and governance, economic empowerment and entrepreneurship, technology and digital transformation, health and well-being, education and skills development, women’s rights and social change, and climate action and sustainable development. Through high-level dialogue, practical learning, networking, mentorship, and strategic partnerships, delegates will gain knowledge, connections, and opportunities to strengthen their leadership capacity and create measurable impact.
-
-The Summit reflects a continued commitment to advancing women’s leadership, strengthening institutions, fostering innovation, building strategic partnerships, and creating a more inclusive, resilient, and sustainable future across Africa and beyond.`,
+The 2026 edition established the foundation for an annual international platform advancing women's leadership, influence, innovation and collaboration.`,
   },
   {
     date: "2026-07-31",
     endDate: "2026-08-01",
     title: "Baringo Women Empowerment Programme",
     location: "Baringo County, Kenya",
-    tag: "Upcoming Event",
-    excerpt: "Upcoming: Baringo Women Empowerment Programme – 31 July 2026. This programme strengthens women's resilience through economic empowerment, financial literacy, entrepreneurship, mental health, reproductive health, gender equality, and climate-smart livelihoods.",
+    tag: "Community Programme",
+    category: "programme",
+    excerpt: "Baringo Women Empowerment Programme – 31 July 2026. This programme strengthens women's resilience through economic empowerment, financial literacy, entrepreneurship, mental health, reproductive health, gender equality, and climate-smart livelihoods.",
     image: "/1.webp",
     fullDescription: `Upcoming: Baringo Women Empowerment Programme – 31 July 2026.
 
@@ -185,7 +217,8 @@ This upcoming initiative reflects our continued commitment to empowering women w
     date: "2026-03-07",
     title: "International Women’s Day 2026 – Give to Gain",
     location: "Nairobi, Kenya",
-    tag: "Event",
+    tag: "Institutional Engagement",
+    category: "engagement",
     excerpt: "In celebration of International Women’s Day 2026, we brought together government leaders, development partners, the private sector, and civil society to champion women’s empowerment, environmental sustainability, and inclusive socio-economic development under the theme “Give to Gain.”",
     image: "/i.jpg",
     fullDescription: `International Women’s Day 2026
@@ -232,7 +265,8 @@ The event highlighted the importance of collaboration between government, the pr
     date: "2025-03-07",
     title: "International Women’s Day 2025 – Accelerate Action",
     location: "Nairobi, Kenya",
-    tag: "Completed Event",
+    tag: "Institutional Engagement",
+    category: "engagement",
     excerpt: "On 8 March 2025, we convened women leaders, professionals, entrepreneurs, and community champions to celebrate International Women’s Day under the theme “Accelerate Action.”",
     image: "/PNG/7.jpeg",
     fullDescription: `International Women’s Day 2025

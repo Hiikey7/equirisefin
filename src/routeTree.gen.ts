@@ -11,6 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as InsightsRouteImport } from './routes/insights'
+import { Route as InitiativesRouteImport } from './routes/initiatives'
+import { Route as HerContributionRouteImport } from './routes/her-contribution'
+import { Route as GlobalWomenLeadershipSummitRouteImport } from './routes/global-women-leadership-summit'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -39,6 +43,27 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InsightsRoute = InsightsRouteImport.update({
+  id: '/insights',
+  path: '/insights',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InitiativesRoute = InitiativesRouteImport.update({
+  id: '/initiatives',
+  path: '/initiatives',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HerContributionRoute = HerContributionRouteImport.update({
+  id: '/her-contribution',
+  path: '/her-contribution',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GlobalWomenLeadershipSummitRoute =
+  GlobalWomenLeadershipSummitRouteImport.update({
+    id: '/global-women-leadership-summit',
+    path: '/global-women-leadership-summit',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const GalleryRoute = GalleryRouteImport.update({
   id: '/gallery',
   path: '/gallery',
@@ -133,6 +158,10 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/events': typeof EventsRouteWithChildren
   '/gallery': typeof GalleryRoute
+  '/global-women-leadership-summit': typeof GlobalWomenLeadershipSummitRoute
+  '/her-contribution': typeof HerContributionRoute
+  '/initiatives': typeof InitiativesRoute
+  '/insights': typeof InsightsRoute
   '/services': typeof ServicesRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/send-consultation': typeof ApiSendConsultationRoute
@@ -154,6 +183,10 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/events': typeof EventsRouteWithChildren
   '/gallery': typeof GalleryRoute
+  '/global-women-leadership-summit': typeof GlobalWomenLeadershipSummitRoute
+  '/her-contribution': typeof HerContributionRoute
+  '/initiatives': typeof InitiativesRoute
+  '/insights': typeof InsightsRoute
   '/services': typeof ServicesRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/send-consultation': typeof ApiSendConsultationRoute
@@ -176,6 +209,10 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/events': typeof EventsRouteWithChildren
   '/gallery': typeof GalleryRoute
+  '/global-women-leadership-summit': typeof GlobalWomenLeadershipSummitRoute
+  '/her-contribution': typeof HerContributionRoute
+  '/initiatives': typeof InitiativesRoute
+  '/insights': typeof InsightsRoute
   '/services': typeof ServicesRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/send-consultation': typeof ApiSendConsultationRoute
@@ -199,6 +236,10 @@ export interface FileRouteTypes {
     | '/contact'
     | '/events'
     | '/gallery'
+    | '/global-women-leadership-summit'
+    | '/her-contribution'
+    | '/initiatives'
+    | '/insights'
     | '/services'
     | '/sitemap.xml'
     | '/api/send-consultation'
@@ -220,6 +261,10 @@ export interface FileRouteTypes {
     | '/contact'
     | '/events'
     | '/gallery'
+    | '/global-women-leadership-summit'
+    | '/her-contribution'
+    | '/initiatives'
+    | '/insights'
     | '/services'
     | '/sitemap.xml'
     | '/api/send-consultation'
@@ -241,6 +286,10 @@ export interface FileRouteTypes {
     | '/contact'
     | '/events'
     | '/gallery'
+    | '/global-women-leadership-summit'
+    | '/her-contribution'
+    | '/initiatives'
+    | '/insights'
     | '/services'
     | '/sitemap.xml'
     | '/api/send-consultation'
@@ -263,6 +312,10 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   EventsRoute: typeof EventsRouteWithChildren
   GalleryRoute: typeof GalleryRoute
+  GlobalWomenLeadershipSummitRoute: typeof GlobalWomenLeadershipSummitRoute
+  HerContributionRoute: typeof HerContributionRoute
+  InitiativesRoute: typeof InitiativesRoute
+  InsightsRoute: typeof InsightsRoute
   ServicesRoute: typeof ServicesRouteWithChildren
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiSendConsultationRoute: typeof ApiSendConsultationRoute
@@ -289,6 +342,34 @@ declare module '@tanstack/react-router' {
       path: '/services'
       fullPath: '/services'
       preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights': {
+      id: '/insights'
+      path: '/insights'
+      fullPath: '/insights'
+      preLoaderRoute: typeof InsightsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/initiatives': {
+      id: '/initiatives'
+      path: '/initiatives'
+      fullPath: '/initiatives'
+      preLoaderRoute: typeof InitiativesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/her-contribution': {
+      id: '/her-contribution'
+      path: '/her-contribution'
+      fullPath: '/her-contribution'
+      preLoaderRoute: typeof HerContributionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/global-women-leadership-summit': {
+      id: '/global-women-leadership-summit'
+      path: '/global-women-leadership-summit'
+      fullPath: '/global-women-leadership-summit'
+      preLoaderRoute: typeof GlobalWomenLeadershipSummitRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gallery': {
@@ -444,6 +525,10 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   EventsRoute: EventsRouteWithChildren,
   GalleryRoute: GalleryRoute,
+  GlobalWomenLeadershipSummitRoute: GlobalWomenLeadershipSummitRoute,
+  HerContributionRoute: HerContributionRoute,
+  InitiativesRoute: InitiativesRoute,
+  InsightsRoute: InsightsRoute,
   ServicesRoute: ServicesRouteWithChildren,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiSendConsultationRoute: ApiSendConsultationRoute,

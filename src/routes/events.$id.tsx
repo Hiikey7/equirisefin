@@ -1,4 +1,4 @@
-﻿import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+﻿import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, CalendarDays, MapPin } from "lucide-react";
 import Autoplay from "embla-carousel-autoplay";
 import { events } from "@/lib/content";
@@ -19,14 +19,19 @@ export const Route = createFileRoute("/events/$id")({
       throw notFound();
     }
 
+    // Flagship platforms have their own dedicated pages.
+    if (event.href) {
+      throw redirect({ href: event.href });
+    }
+
     return { event };
   },
   component: EventDetail,
   notFoundComponent: () => (
     <div className="container-x py-32 text-center">
       <h1 className="display-lg">Event not found</h1>
-      <Link to="/events" className="mt-6 inline-flex items-center gap-2 text-green font-semibold">
-        <ArrowLeft className="h-4 w-4" /> Back to events
+      <Link to="/initiatives" className="mt-6 inline-flex items-center gap-2 text-green font-semibold">
+        <ArrowLeft className="h-4 w-4" /> Back to initiatives
       </Link>
     </div>
   ),

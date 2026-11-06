@@ -55,6 +55,13 @@
   --color-ivory: var(--ivory);
   --color-stone: var(--stone);
   --color-ink: var(--ink);
+
+  /* Flagship platform tokens */
+  --color-plum: var(--plum);
+  --color-plum-dark: var(--plum-dark);
+  --color-gold: var(--gold);
+  --color-navy: var(--navy);
+  --color-navy-dark: var(--navy-dark);
 }
 
 :root {
@@ -71,6 +78,13 @@
   --ivory: oklch(0.98 0.012 80);        /* warm off-white */
   --stone: oklch(0.95 0.01 80);         /* soft warm gray */
   --ink: oklch(0.24 0.02 60);           /* deep warm charcoal */
+
+  /* Flagship identities — sit alongside, never replace, the EquiRise palette */
+  --plum: oklch(0.38 0.15 302);         /* Her Contribution — royal purple */
+  --plum-dark: oklch(0.25 0.11 298);    /* Her Contribution — deep purple */
+  --gold: oklch(0.80 0.11 82);          /* Her Contribution — champagne gold */
+  --navy: oklch(0.29 0.07 258);         /* GWLS — midnight navy */
+  --navy-dark: oklch(0.19 0.045 258);
 
   --background: oklch(1 0 0);
   --foreground: var(--ink);
